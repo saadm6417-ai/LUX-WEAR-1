@@ -1286,4 +1286,4 @@ setLanguage(language);
 }catch(e){console.warn('Homepage content could not be loaded.',e);}}
 async function loadHomepageHours(){const db=window.luxwearSupabase;if(!db)return;try{const {data,error}=await db.from('store_hours').select('day_of_week,is_closed,open_time,close_time');if(error||!Array.isArray(data)||data.length!==7)return;const next={};for(const r of data){const mins=t=>{const [h,m]=String(t||'00:00').split(':').map(Number);return h*60+m;};next[r.day_of_week]=r.is_closed?{closed:true,open:0,close:0}:{open:mins(r.open_time),close:mins(r.close_time)};}if(Object.keys(next).length===7){weeklyHours=next;updateHours();}}catch(e){console.warn('Homepage hours could not be loaded.',e);}}
 toggle.addEventListener('click',()=>setLanguage(language==='ar'?'en':'ar'));setLanguage(language);updateHours();loadHomepageHours();loadHomepageContent();setInterval(updateHours,30000);
-})();</script></main></body></html>
+})();</script></main><script src="./website-analytics.js?v=20261129"></script></body></html>
