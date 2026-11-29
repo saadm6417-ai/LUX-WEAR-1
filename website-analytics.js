@@ -24,11 +24,18 @@
       }
       return value;
     } catch (_) {
-      return makeId();
+      return null;
     }
   }
-  const visitorId = getId(window.localStorage, 'luxwear_analytics_visitor_v1');
-  const sessionId = getId(window.sessionStorage, 'luxwear_analytics_session_v1');
+  let visitorId, sessionId;
+  try {
+    visitorId = getId(window.localStorage, 'luxwear_analytics_visitor_v1');
+    sessionId = getId(window.sessionStorage, 'luxwear_analytics_session_v1');
+  } catch (_) {}
+  if (!visitorId || !sessionId) {
+    console.warn('LUX WEAR analytics: browser storage is unavailable; skipped this view to avoid inaccurate visitor counts.');
+    return;
+  }
   const path = (window.location.pathname || '/').slice(0, 512);
   let referrerHost = '';
   try {
